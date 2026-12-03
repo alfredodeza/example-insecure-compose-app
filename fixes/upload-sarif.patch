@@ -1,0 +1,21 @@
+--- a/.github/workflows/scan.yml
++++ b/.github/workflows/scan.yml
+@@ -12,6 +12,10 @@
+ jobs:
+   images:
+     runs-on: ubuntu-latest
++    # Only this job may write security results.
++    permissions:
++      contents: read
++      security-events: write
+     strategy:
+       matrix:
+         service: [web, api]
+@@ -33,3 +37,7 @@
+           sbom: ${{ matrix.service }}.spdx.json
+           fail-build: false
+           only-fixed: true
++      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        with:
++          sarif_file: ${{ steps.grype.outputs.sarif }}
++          category: grype-${{ matrix.service }}

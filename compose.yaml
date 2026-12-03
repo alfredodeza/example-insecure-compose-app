@@ -1,0 +1,16 @@
+name: shelf
+
+services:
+  web:
+    build: ./web
+    image: shelf-web
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8305:8000"
+    depends_on:
+      - api
+
+  api:
+    build: ./api
+    image: shelf-api

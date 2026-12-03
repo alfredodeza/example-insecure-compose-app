@@ -1,0 +1,19 @@
+[project]
+name = "shelf-api"
+version = "1.0.0"
+description = "The shelf API: book search over a small SQLite database."
+requires-python = ">=3.12"
+dependencies = [
+    "flask==3.1.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,25 @@
+# Dependabot version updates, checked once a week, grouped: one pull
+# request for base images, one for Python packages, one for actions.
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directories: ["/web", "/api"]
+    schedule:
+      interval: "weekly"
+    groups:
+      base-images:
+        patterns: ["*"]
+  - package-ecosystem: "uv"
+    directories: ["/web", "/api"]
+    schedule:
+      interval: "weekly"
+    groups:
+      python-packages:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
