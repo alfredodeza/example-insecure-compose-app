@@ -10,3 +10,4 @@ updates:
     directories: ["/web", "/api"]
     schedule:
       interval: "weekly"
+# Checked weekly.
