@@ -12,4 +12,4 @@ COPY app.py ./
 USER 10001
 ENV HOST=0.0.0.0 PORT=8000
 EXPOSE 8000
-CMD .venv/bin/python app.py
+CMD [".venv/bin/python", "app.py"]
