@@ -1,0 +1,12 @@
+# Dependabot version updates, checked once a week: newer base images
+# for both Dockerfiles, and newer Python packages for both services.
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directories: ["/web", "/api"]
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "uv"
+    directories: ["/web", "/api"]
+    schedule:
+      interval: "weekly"
