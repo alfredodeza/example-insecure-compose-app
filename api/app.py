@@ -29,7 +29,7 @@ def books():
     db = connect()
     # Search: public books whose title contains the words.
     query = "SELECT title, author FROM books WHERE public"
-    rows = db.execute(query + f" AND title LIKE '%{words}%'").fetchall()
+    rows = db.execute(query + " AND title LIKE ?", (f"%{words}%",)).fetchall()
     return jsonify([{"title": t, "author": a} for t, a in rows])
 
 
